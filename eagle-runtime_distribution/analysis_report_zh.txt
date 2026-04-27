@@ -1,0 +1,32 @@
+============================================================
+Runtime Distribution Analysis Report
+============================================================
+
+Data Source: data/eagle_data.parquet
+Sample Size: 11,030,377
+Analysis Language: zh
+Analysis Time: 2026-02-02 06:53:35.094232
+
+Key Statistics:
+  Mean: 8618.41 seconds
+  Median: 336.00 seconds
+  Std Dev: 41379.35 seconds
+  Min: 0.00 seconds
+  Max: 55193652.00 seconds
+
+Percentiles:
+  P25: 28.00 seconds
+  P50: 336.00 seconds
+  P75: 4187.00 seconds
+  P90: 14426.00 seconds
+  P95: 37014.00 seconds
+  P99: 172808.00 seconds
+
+Distribution Insights:
+  - 32.1% of jobs complete within 1 minute
+  - 73.4% of jobs complete within 2 hours
+
+Algorithm Recommendations:
+  - Consider specialized prediction strategies for short jobs
+
+============================================================

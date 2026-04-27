@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Example: submit 100 simple jobs for latency testing
+# Replace PARTITION/ACCOUNT/QOS according to your cluster policy.
+
+N="${1:-100}"
+PARTITION="${PARTITION:-normal}"
+
+for ((i=1; i<=N; i++)); do
+  sbatch --partition="${PARTITION}" --wrap="echo hello-${i}; sleep 1" >/dev/null
+done
+
+echo "Submitted ${N} jobs."

@@ -1,0 +1,27 @@
+# predictor_v configuration template (DESENSITIZED)
+# NOTE:
+# 1) This is a template only. Do not place real secrets here.
+# 2) Keep production config in secure channel, not in Git.
+
+[predictor]
+# Switch strategy by ID
+# 2=two-stage, 3=two-stage_top10, 4=lightgbm_top10, 5=xgboost_top10
+prediction = 4
+
+# Model root directory (example)
+model_root = /path/to/job_predict/models
+
+# Runtime options
+timeout_ms = 3000
+enable_fallback = true
+log_level = INFO
+
+[feature]
+# sacct-like mapping
+use_sacct_mapping = true
+require_completed_state = true
+
+[safety]
+# conservative mode (example)
+max_predict_seconds = 604800
+min_predict_seconds = 1

@@ -1,0 +1,47 @@
+# 作业运行时长预测模型配置文件
+
+# 数据配置
+data:
+  swf_file: "HPC2N-2002-2.2-cln.swf"
+  max_rows: null  # null表示加载全部数据，可设置数字限制加载行数
+
+# 模型配置
+model:
+  type: "xgboost"  # 可选: xgboost, lightgbm, mlp
+  params:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+
+# 训练配置
+training:
+  test_size: 0.2
+  val_size: 0.1
+  random_seed: 42
+
+# 输出配置
+output:
+  model_dir: "./models"
+  save_plots: true
+
+# sacct字段映射配置
+sacct_mapping:
+  # 必需字段
+  required_fields:
+    - "ReqCPUS"
+    - "Timelimit"
+    - "ReqMem"
+    - "Partition"
+    - "User"
+  
+  # 可选字段（如果有会提升预测精度）
+  optional_fields:
+    - "AllocCPUS"
+    - "Group"
+    - "QOS"
+    - "JobName"
+    - "Submit"
+    - "Eligible"
+    - "Start"
